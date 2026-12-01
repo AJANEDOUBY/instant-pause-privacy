@@ -130,116 +130,66 @@
 <main>
 <a id="top"></a>
 
-<nav class="langs" aria-label="Language / Idioma / Langue">
+<nav class="langs" aria-label="Language / Idioma / Langue / 语言 / भाषा">
   <span>Language:</span>
   <a href="#english" hreflang="en" lang="en">English</a>
   <a href="#espanol" hreflang="es" lang="es">Español</a>
   <a href="#francais" hreflang="fr" lang="fr">Français</a>
+  <a href="#zh" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+  <a href="#hi" hreflang="hi" lang="hi">हिन्दी</a>
 </nav>
 
-<!-- ============================ ENGLISH ============================ -->
 <section class="lang-section" id="english" lang="en">
 <header>
   <p class="eyebrow">Instant Pause</p>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: 22 November 2026 · App <code>com.instantpause.app</code></p>
+  <p class="updated"> · App <code>com.instantpause.app</code></p>
 </header>
 
+<p>Instant Pause (<code>com.instantpause.app</code>) is an Android app that helps you resist impulsive calls. This policy explains, plainly, what data the app uses and what it does not do with it.</p>
 <div class="lead">
-  <p><strong>In one sentence:</strong> Instant Pause collects nothing, sends nothing and has no
-  Internet access. Everything the app knows stays on your phone, in its private storage.</p>
+  <p><strong>In one sentence:</strong> <strong>Instant Pause collects nothing, sends nothing and has no Internet access.</strong> Everything the app knows stays on your phone, in its private storage.</p>
 </div>
-
-<p>Instant Pause is an Android app that helps you resist impulsive calls. This policy explains,
-plainly, what data the app uses and what it does not do with it.</p>
-
-<h2 id="controller">1. Data controller</h2>
-<p>The app's publisher is <strong>JANEDOUBY</strong> (Instant Pause project, formerly
-CoolDown).</p>
-<p>Contact: <a href="mailto:janedouby@gmail.com">janedouby@gmail.com</a> — or, for a public
-report,
-<a href="https://github.com/AJANEDOUBY/instant-pause-privacy/issues" rel="noopener">github.com/AJANEDOUBY/instant-pause-privacy/issues</a></p>
-<p>As no data is transmitted to the publisher, there is no processing register to consult: the
-app has no server.</p>
-
-<h2 id="data">2. Data processed, and only on your device</h2>
+<h2>1. Data controller</h2>
+<p>The app's publisher is <strong>JANEDOUBY</strong> (Instant Pause project, formerly CoolDown).</p>
+<p>Contact: <strong>janedouby@gmail.com</strong> — or, for a public report, <a href="https://github.com/AJANEDOUBY/instant-pause-privacy/issues">https://github.com/AJANEDOUBY/instant-pause-privacy/issues</a></p>
+<p>As no data is transmitted to the publisher, there is no processing register to consult: the app has no server.</p>
+<h2>2. Data processed, and only on your device</h2>
 <p>The app stores locally the information it needs to work:</p>
-
 <div class="table-wrap">
 <table>
   <thead>
     <tr><th>Data</th><th>Purpose</th><th>Storage</th></tr>
   </thead>
   <tbody>
-    <tr>
-      <td>Protection code</td>
-      <td>Verify that it is really you before weakening the protection</td>
-      <td>Salted PBKDF2 hash (the code is <strong>never</strong> stored in plain text)</td>
-    </tr>
-    <tr>
-      <td>Time windows</td>
-      <td>Know when to intercept calls</td>
-      <td>Private Room database (<code>cooldown.db</code>)</td>
-    </tr>
-    <tr>
-      <td>Allowed contacts</td>
-      <td>Let certain calls through, hung up at 3 minutes</td>
-      <td>Name, international number, displayed number, region</td>
-    </tr>
-    <tr>
-      <td>Block log</td>
-      <td>Show you the intercepted calls</td>
-      <td>Number, timestamp, reason — <strong>purged after 90 days</strong></td>
-    </tr>
-    <tr>
-      <td>Settings</td>
-      <td>Protection state, Zen mode, preferences</td>
-      <td>Private DataStore (<code>cooldown_prefs</code>)</td>
-    </tr>
+    <tr><td>Protection code</td><td>Verify that it is really you before weakening the protection</td><td>Salted PBKDF2 hash (the code is <strong>never</strong> stored in plain text)</td></tr>
+    <tr><td>Time windows</td><td>Know when to intercept calls</td><td>Private Room database (<code>cooldown.db</code>)</td></tr>
+    <tr><td>Allowed contacts</td><td>Let certain calls through, hung up at 3 minutes</td><td>Name, international number, displayed number, region</td></tr>
+    <tr><td>Block log</td><td>Show you the intercepted calls</td><td>Number, timestamp, reason — <strong>purged after 90 days</strong></td></tr>
+    <tr><td>Settings</td><td>Protection state, Zen mode, preferences</td><td>Private DataStore (<code>cooldown_prefs</code>)</td></tr>
   </tbody>
 </table>
 </div>
-
-<p>This data is stored in the app's <strong>private directory</strong>, which other apps cannot
-read on a non-rooted device.</p>
-
-<h3>Allowed contacts</h3>
-<p>You pick a contact with the <strong>Android contact picker</strong>. The app does
-<strong>not</strong> request the <code>READ_CONTACTS</code> permission: Android only hands it
-the entry you explicitly selected. The full address book stays out of the app's reach.</p>
-
-<h3>The call identifier</h3>
-<p>To decide whether a call should be intercepted, the app receives the dialled number from
-Android, at the time of the call, through the <strong>Call redirection</strong> role you granted.
-That number is analysed in memory, then kept in the local log described above. It is not
-transmitted to anyone.</p>
-
-<h3>The silent mode</h3>
-<p>If you turn on <strong>Silence during the pause</strong>, the app switches the phone to
-<em>Do Not Disturb - priority only</em> for the duration of your windows, and remembers the exact
-setting that was in place before, so it can put it back afterwards. Whether priority calls, repeat
-callers or messaging apps still notify you depends entirely on your own Android Do Not Disturb
-settings. That previous value is stored locally, in the app's private settings, and never
-transmitted. If you change the sound mode yourself during a window, the app steps back and does
-not re-apply its own. If you uninstall the app or revoke Do Not Disturb access while a window is
-active, Android keeps <em>Do Not Disturb</em> enabled until you turn it off manually in your
-phone's quick settings.</p>
-
+<p>This data is stored in the app's <strong>private directory</strong>, which other apps cannot read on a non-rooted device.</p>
+<h2>Allowed contacts</h2>
+<p>You pick a contact with the <strong>Android contact picker</strong>. The app does <strong>not</strong> request the <code>READ_CONTACTS</code> permission: Android only hands it the entry you explicitly selected. The full address book stays out of the app's reach.</p>
+<h2>The call identifier</h2>
+<p>To decide whether a call should be intercepted, the app receives the dialled number from Android, at the time of the call, through the <strong>Call redirection</strong> role you granted. That number is analysed in memory, then kept in the local log described above. It is not transmitted to anyone.</p>
+<h2>The silent mode</h2>
+<p>If you turn on <strong>Silence during the pause</strong>, the app switches the phone to <em>Do Not Disturb - priority only</em> for the duration of your windows, and remembers the exact setting that was in place before, so it can put it back afterwards. Whether priority calls, repeat callers or messaging apps still notify you depends entirely on your own Android Do Not Disturb settings. That previous value is stored locally, in the app's private settings, and never transmitted. If you change the sound mode yourself during a window, the app steps back and does not re-apply its own. If you uninstall the app or revoke Do Not Disturb access while a window is active, Android keeps <em>Do Not Disturb</em> enabled until you turn it off manually in your phone's quick settings.</p>
 <p>The app does not override those rules and does not promise that a given app will be blocked. The permission gives access to the Do Not Disturb mode only — the app never reads the content of your notifications.</p>
-
-<h2 id="not-done">3. What the app does not do</h2>
+<h2>Background operation</h2>
+<p>Since version 1.8.0, the app runs <strong>no permanent background service and no watchdog</strong>. After a reboot, or at the start and end of a window, Android's exact alarm and boot receiver wake the app only long enough to restore the sound mode; nothing keeps running between those moments.</p>
+<h2>3. What the app does not do</h2>
 <ul>
-  <li><strong>No network connection.</strong> The app does not declare the
-  <code>INTERNET</code> permission and embeds no HTTP client.</li>
+  <li><strong>No network connection.</strong> The app does not declare the <code>INTERNET</code> permission and embeds no HTTP client.</li>
   <li><strong>No account.</strong> No sign-up, no email address, no identifier.</li>
   <li><strong>No analytics, no crash reporting, no advertising SDK.</strong></li>
   <li><strong>No sharing with third parties.</strong> No data is sold, rented or transmitted.</li>
   <li><strong>No advertising, no profiling.</strong></li>
   <li><strong>No access</strong> to your SMS, location, microphone, camera or address book.</li>
 </ul>
-
-<h2 id="permissions">4. Permissions requested and why</h2>
-
+<h2>4. Permissions requested and why</h2>
 <div class="table-wrap">
 <table>
   <thead>
@@ -247,168 +197,90 @@ phone's quick settings.</p>
   </thead>
   <tbody>
     <tr><td><strong>Call redirection</strong> role (Telecom)</td><td>Intercept the outgoing call to show the pause screen</td></tr>
-    <tr><td><code>ANSWER_PHONE_CALLS</code></td><td>Automatically hang up at 3 minutes a call to an allowed contact</td></tr>
-    <tr><td>Device administrator</td><td>Slow down an impulsive uninstall. <strong>No policy</strong> is imposed on the device, no remote wipe is possible</td></tr>
+    <tr><td><code>ANSWER_PHONE_CALLS</code> <em>(optional)</em></td><td>Automatically hang up at 3 minutes a call to an allowed contact. If refused, blocking and the timer still work; only the automatic hang-up is off</td></tr>
     <tr><td><code>SYSTEM_ALERT_WINDOW</code> / <code>USE_FULL_SCREEN_INTENT</code></td><td>Show the pause screen over the call screen or the lock screen</td></tr>
-    <tr><td><code>POST_NOTIFICATIONS</code> / <code>VIBRATE</code></td><td>Persistent protection notification and haptic feedback</td></tr>
+    <tr><td><code>POST_NOTIFICATIONS</code> / <code>VIBRATE</code></td><td>Block alert and haptic feedback</td></tr>
     <tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>Re-enable protection after a reboot</td></tr>
-    <tr><td><code>SCHEDULE_EXACT_ALARM</code></td><td>Trigger windows at the scheduled time</td></tr>
-    <tr><td><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td><td>Prevent Android from putting the protection service to sleep</td></tr>
-    <tr><td><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code></td><td>Keep protection and the call timer active</td></tr>
+    <tr><td><code>SCHEDULE_EXACT_ALARM</code></td><td>Wake the app at the start and end of your windows to restore the sound, only if you enabled <em>Silence during the pause</em></td></tr>
+    <tr><td><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code></td><td>Briefly show the pause screen and the call timer — no permanent background service</td></tr>
     <tr><td><code>ACCESS_NOTIFICATION_POLICY</code> (Do Not Disturb access)</td><td>Switch to <em>Do Not Disturb - priority only</em> during your windows, <strong>only if you turn that option on</strong>. The sound mode set before the window is restored afterwards</td></tr>
   </tbody>
 </table>
 </div>
-
-<p>Each permission can be revoked in the Android settings. Removing the Call redirection role or
-the hang-up permission disables the corresponding protection: this is deliberate, the app cannot
-prevent it.</p>
-
-<h2 id="retention">5. Retention</h2>
+<p>Each permission can be revoked in the Android settings. Removing the Call redirection role disables the protection itself: this is deliberate, the app cannot prevent it. The optional hang-up permission can be refused or removed without affecting blocking; only the automatic end of the call is lost.</p>
+<h2>5. Retention</h2>
 <ul>
   <li>Windows, contacts and settings: <strong>until the app is uninstalled</strong>.</li>
   <li>Block log: <strong>90 days</strong> maximum, purged automatically.</li>
   <li>Protection code: hash kept until it is changed or the app is uninstalled.</li>
   <li>If you uninstall the app <strong>while a pause window is active</strong>, Android may keep the Do Not Disturb filter on: turn it off in <em>Settings → Sound → Do Not Disturb</em> (or <em>Notifications → Do Not Disturb</em>, depending on your Android version). The app cannot do it once it is gone.</li>
 </ul>
-
-<h2 id="rights">6. Your rights (GDPR)</h2>
-<p>You have the right to access, rectify, erase, restrict and object. As no data is transmitted
-to the publisher, these rights are exercised <strong>directly in the app</strong>:</p>
+<h2>6. Your rights (GDPR)</h2>
+<p>You have the right to access, rectify, erase, restrict and object. As no data is transmitted to the publisher, these rights are exercised <strong>directly in the app</strong>:</p>
 <ul>
-  <li><strong>Access and rectification</strong>: windows, contacts and settings are visible and
-  editable in the app (with the code).</li>
-  <li><strong>Erasure</strong>: uninstall the app, or clear its data from
-  <em>Settings → Apps → Instant Pause → Storage</em>. Everything disappears with the private
-  storage.</li>
-  <li>The anti-uninstall protection prevents an impulsive uninstall: first deactivate the device
-  administrator in <em>Settings → Security → Device administration</em>, with your code. It is a
-  guardrail against yourself, not data retention.</li>
+  <li><strong>Access and rectification</strong>: windows, contacts and settings are visible and editable in the app (with the code).</li>
+  <li><strong>Erasure</strong>: uninstall the app, or clear its data from <em>Settings → Apps → Instant Pause → Storage</em>. Everything disappears with the private storage.</li>
 </ul>
-<p>Legal basis: performance of the service you request (Article 6(1)(b) GDPR). No processing
-takes place without your action.</p>
-
-<h2 id="security">7. Security</h2>
-<p>The code is kept as a PBKDF2 hash with a random salt and constant-time comparison. Data
-resides in the Android sandbox. The app contains no API key, no server secret, and therefore
-nothing to steal remotely.</p>
-
-<h2 id="children">8. Children</h2>
+<p>Legal basis: performance of the service you request (Article 6(1)(b) GDPR). No processing takes place without your action.</p>
+<h2>7. Security</h2>
+<p>The code is kept as a PBKDF2 hash with a random salt and constant-time comparison. Data resides in the Android sandbox. The app contains no API key, no server secret, and therefore nothing to steal remotely.</p>
+<h2>8. Children</h2>
 <p>The app is not intended for children under 13 and collects no data about them.</p>
-
-<h2 id="changes">9. Changes</h2>
-<p>Any change to this policy will be published at this address and dated at the top of the
-document. If a future version introduced data processing (for example optional synchronisation),
-it would state so explicitly before activation.</p>
+<h2>9. Changes</h2>
+<p>Any change to this policy will be published at this address and dated at the top of the document. If a future version introduced data processing (for example optional synchronisation), it would state so explicitly before activation.</p>
 </section>
 
-<!-- ============================ ESPAÑOL ============================ -->
 <section class="lang-section" id="espanol" lang="es">
 <header>
   <p class="eyebrow">Instant Pause</p>
   <h1>Política de privacidad</h1>
-  <p class="updated">Última actualización: 22 de noviembre de 2026 · Aplicación <code>com.instantpause.app</code></p>
+  <p class="updated"> · App <code>com.instantpause.app</code></p>
 </header>
 
+<p>Instant Pause (<code>com.instantpause.app</code>) es una aplicación Android que te ayuda a resistir las llamadas impulsivas. Esta política explica, sin rodeos, qué datos utiliza la aplicación y qué no hace con ellos.</p>
 <div class="lead">
-  <p><strong>En una frase:</strong> Instant Pause no recoge nada, no envía nada y no tiene acceso
-  a Internet. Todo lo que la aplicación sabe se queda en tu teléfono, en su espacio de
-  almacenamiento privado.</p>
+  <p><strong>En una frase:</strong> <strong>Instant Pause no recoge nada, no envía nada y no tiene acceso a Internet.</strong> Todo lo que la aplicación sabe se queda en tu teléfono, en su espacio de almacenamiento privado.</p>
 </div>
-
-<p>Instant Pause es una aplicación Android que te ayuda a resistir las llamadas impulsivas. Esta
-política explica, sin rodeos, qué datos utiliza la aplicación y qué no hace con ellos.</p>
-
-<h2 id="responsable-es">1. Responsable del tratamiento</h2>
-<p>El editor de la aplicación es <strong>JANEDOUBY</strong> (proyecto Instant Pause, anteriormente
-CoolDown).</p>
-<p>Contacto: <a href="mailto:janedouby@gmail.com">janedouby@gmail.com</a> — o, para una denuncia
-pública,
-<a href="https://github.com/AJANEDOUBY/instant-pause-privacy/issues" rel="noopener">github.com/AJANEDOUBY/instant-pause-privacy/issues</a></p>
-<p>Como no se transmite ningún dato al editor, no existe ningún registro de tratamiento que
-consultar: la aplicación no tiene servidor.</p>
-
-<h2 id="datos">2. Datos tratados, y únicamente en tu dispositivo</h2>
+<h2>1. Responsable del tratamiento</h2>
+<p>El editor de la aplicación es <strong>JANEDOUBY</strong> (proyecto Instant Pause, anteriormente CoolDown).</p>
+<p>Contacto: <strong>janedouby@gmail.com</strong> — o, para una denuncia pública, <a href="https://github.com/AJANEDOUBY/instant-pause-privacy/issues">https://github.com/AJANEDOUBY/instant-pause-privacy/issues</a></p>
+<p>Como no se transmite ningún dato al editor, no existe ningún registro de tratamiento que consultar: la aplicación no tiene servidor.</p>
+<h2>2. Datos tratados, y únicamente en tu dispositivo</h2>
 <p>La aplicación guarda localmente la información necesaria para funcionar:</p>
-
 <div class="table-wrap">
 <table>
   <thead>
     <tr><th>Dato</th><th>Finalidad</th><th>Almacenamiento</th></tr>
   </thead>
   <tbody>
-    <tr>
-      <td>Código de protección</td>
-      <td>Comprobar que eres realmente tú antes de debilitar la protección</td>
-      <td>Huella PBKDF2 con sal (el código <strong>nunca</strong> se guarda en claro)</td>
-    </tr>
-    <tr>
-      <td>Franjas horarias</td>
-      <td>Saber cuándo interceptar las llamadas</td>
-      <td>Base Room privada (<code>cooldown.db</code>)</td>
-    </tr>
-    <tr>
-      <td>Contactos autorizados</td>
-      <td>Dejar pasar ciertas llamadas, colgadas a los 3 minutos</td>
-      <td>Nombre, número en formato internacional, número mostrado, región</td>
-    </tr>
-    <tr>
-      <td>Registro de bloqueos</td>
-      <td>Mostrarte las llamadas interceptadas</td>
-      <td>Número, fecha y hora, motivo — <strong>purgado a los 90 días</strong></td>
-    </tr>
-    <tr>
-      <td>Ajustes</td>
-      <td>Estado de la protección, modo Zen, preferencias</td>
-      <td>DataStore privado (<code>cooldown_prefs</code>)</td>
-    </tr>
+    <tr><td>Código de protección</td><td>Comprobar que eres realmente tú antes de debilitar la protección</td><td>Huella PBKDF2 con sal (el código <strong>nunca</strong> se guarda en claro)</td></tr>
+    <tr><td>Franjas horarias</td><td>Saber cuándo interceptar las llamadas</td><td>Base Room privada (<code>cooldown.db</code>)</td></tr>
+    <tr><td>Contactos autorizados</td><td>Dejar pasar ciertas llamadas, colgadas a los 3 minutos</td><td>Nombre, número en formato internacional, número mostrado, región</td></tr>
+    <tr><td>Registro de bloqueos</td><td>Mostrarte las llamadas interceptadas</td><td>Número, fecha y hora, motivo — <strong>purgado a los 90 días</strong></td></tr>
+    <tr><td>Ajustes</td><td>Estado de la protección, modo Zen, preferencias</td><td>DataStore privado (<code>cooldown_prefs</code>)</td></tr>
   </tbody>
 </table>
 </div>
-
-<p>Estos datos se guardan en el <strong>directorio privado de la aplicación</strong>, que las
-demás aplicaciones no pueden leer en un dispositivo no rooteado.</p>
-
-<h3>Los contactos autorizados</h3>
-<p>Eliges un contacto con el <strong>selector de contactos de Android</strong>. La aplicación
-<strong>no</strong> solicita el permiso <code>READ_CONTACTS</code>: Android solo le entrega la
-ficha que has designado explícitamente. La agenda completa queda fuera del alcance de la
-aplicación.</p>
-
-<h3>El identificador de llamada</h3>
-<p>Para decidir si una llamada debe interceptarse, la aplicación recibe de Android el número
-marcado, en el momento de la llamada, mediante el rol <strong>Redirección de llamadas</strong>
-que has concedido. Ese número se analiza en memoria y luego se conserva en el registro local
-descrito arriba. No se transmite a nadie.</p>
-
-<h3>El modo silencioso</h3>
-<p>Si activas <strong>Silencio durante la pausa</strong>, la aplicación pone el teléfono en
-<em>No molestar - solo prioridad</em> mientras duran tus franjas, y recuerda el ajuste exacto que
-había antes para restablecerlo después. El filtrado de llamadas prioritarias, llamadas repetidas o
-aplicaciones de mensajería depende exclusivamente de tus propios ajustes de No molestar en
-Android. Ese valor anterior se guarda localmente, en los ajustes privados de la aplicación, y no
-se transmite nunca. Si cambias tú mismo el modo de sonido durante una franja, la aplicación se
-aparta y no vuelve a imponer el suyo. Si desinstalas la aplicación o retiras el acceso a No
-molestar mientras una franja está activa, Android mantendrá activado el modo <em>No molestar</em>
-hasta que lo desactives manualmente en los ajustes rápidos del teléfono.</p>
-
+<p>Estos datos se guardan en el <strong>directorio privado de la aplicación</strong>, que las demás aplicaciones no pueden leer en un dispositivo no rooteado.</p>
+<h2>Los contactos autorizados</h2>
+<p>Eliges un contacto con el <strong>selector de contactos de Android</strong>. La aplicación <strong>no</strong> solicita el permiso <code>READ_CONTACTS</code>: Android solo le entrega la ficha que has designado explícitamente. La agenda completa queda fuera del alcance de la aplicación.</p>
+<h2>El identificador de llamada</h2>
+<p>Para decidir si una llamada debe interceptarse, la aplicación recibe de Android el número marcado, en el momento de la llamada, mediante el rol <strong>Redirección de llamadas</strong> que has concedido. Ese número se analiza en memoria y luego se conserva en el registro local descrito arriba. No se transmite a nadie.</p>
+<h2>El modo silencioso</h2>
+<p>Si activas <strong>Silencio durante la pausa</strong>, la aplicación pone el teléfono en <em>No molestar - solo prioridad</em> mientras duran tus franjas, y recuerda el ajuste exacto que había antes para restablecerlo después. El filtrado de llamadas prioritarias, llamadas repetidas o aplicaciones de mensajería depende exclusivamente de tus propios ajustes de No molestar en Android. Ese valor anterior se guarda localmente, en los ajustes privados de la aplicación, y no se transmite nunca. Si cambias tú mismo el modo de sonido durante una franja, la aplicación se aparta y no vuelve a imponer el suyo. Si desinstalas la aplicación o retiras el acceso a No molestar mientras una franja está activa, Android mantendrá activado el modo <em>No molestar</em> hasta que lo desactives manualmente en los ajustes rápidos del teléfono.</p>
 <p>La aplicación no modifica esas reglas y no promete que una aplicación concreta quede bloqueada. El permiso da acceso únicamente al modo No molestar: la aplicación nunca lee el contenido de tus notificaciones.</p>
-
-<h2 id="no-hace">3. Lo que la aplicación no hace</h2>
+<h2>Funcionamiento en segundo plano</h2>
+<p>Desde la versión 1.8.0, la aplicación <strong>no mantiene ningún servicio permanente ni watchdog</strong> en segundo plano. Tras un reinicio, o al inicio y al final de una franja, la alarma exacta de Android y el receptor de arranque despiertan la aplicación solo el tiempo necesario para restablecer el modo de sonido; nada sigue ejecutándose entre esos momentos.</p>
+<h2>3. Lo que la aplicación no hace</h2>
 <ul>
-  <li><strong>Ninguna conexión de red.</strong> La aplicación no declara el permiso
-  <code>INTERNET</code> y no incluye ningún cliente HTTP.</li>
+  <li><strong>Ninguna conexión de red.</strong> La aplicación no declara el permiso <code>INTERNET</code> y no incluye ningún cliente HTTP.</li>
   <li><strong>Ninguna cuenta.</strong> Sin registro, sin correo electrónico, sin identificador.</li>
   <li><strong>Sin analítica, sin informes de fallos, sin SDK publicitario.</strong></li>
-  <li><strong>Ningún intercambio con terceros.</strong> Ningún dato se vende, se alquila ni se
-  transmite.</li>
+  <li><strong>Ningún intercambio con terceros.</strong> Ningún dato se vende, se alquila ni se transmite.</li>
   <li><strong>Sin publicidad, sin perfilado.</strong></li>
-  <li><strong>Ningún acceso</strong> a tus SMS, tu ubicación, tu micrófono, tu cámara ni tu
-  agenda.</li>
+  <li><strong>Ningún acceso</strong> a tus SMS, tu ubicación, tu micrófono, tu cámara ni tu agenda.</li>
 </ul>
-
-<h2 id="permisos">4. Permisos solicitados y motivos</h2>
-
+<h2>4. Permisos solicitados y motivos</h2>
 <div class="table-wrap">
 <table>
   <thead>
@@ -416,170 +288,95 @@ hasta que lo desactives manualmente en los ajustes rápidos del teléfono.</p>
   </thead>
   <tbody>
     <tr><td>Rol <strong>Redirección de llamadas</strong> (Telecom)</td><td>Interceptar la llamada saliente para mostrar la pantalla de pausa</td></tr>
-    <tr><td><code>ANSWER_PHONE_CALLS</code></td><td>Colgar automáticamente a los 3 minutos una llamada a un contacto autorizado</td></tr>
-    <tr><td>Administrador de dispositivos</td><td>Frenar una desinstalación impulsiva. <strong>Ninguna política</strong> se impone al dispositivo y no es posible ningún borrado remoto</td></tr>
+    <tr><td><code>ANSWER_PHONE_CALLS</code> <em>(opcional)</em></td><td>Colgar automáticamente a los 3 minutos una llamada a un contacto autorizado. Si se rechaza, el bloqueo y el temporizador siguen funcionando; solo se pierde el colgado automático</td></tr>
     <tr><td><code>SYSTEM_ALERT_WINDOW</code> / <code>USE_FULL_SCREEN_INTENT</code></td><td>Mostrar la pantalla de pausa sobre la pantalla de llamada o de bloqueo</td></tr>
-    <tr><td><code>POST_NOTIFICATIONS</code> / <code>VIBRATE</code></td><td>Notificación permanente de la protección y respuestas hápticas</td></tr>
+    <tr><td><code>POST_NOTIFICATIONS</code> / <code>VIBRATE</code></td><td>Aviso de bloqueo y respuestas hápticas</td></tr>
     <tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>Reactivar la protección tras un reinicio</td></tr>
-    <tr><td><code>SCHEDULE_EXACT_ALARM</code></td><td>Activar las franjas a la hora prevista</td></tr>
-    <tr><td><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td><td>Impedir que Android duerma el servicio de protección</td></tr>
-    <tr><td><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code></td><td>Mantener activas la protección y el temporizador de llamada</td></tr>
+    <tr><td><code>SCHEDULE_EXACT_ALARM</code></td><td>Despertar la app al inicio y al final de tus franjas para restablecer el sonido, solo si activaste <em>Silencio durante la pausa</em></td></tr>
+    <tr><td><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code></td><td>Mostrar puntualmente la pantalla de pausa y el temporizador de llamada — sin servicio permanente en segundo plano</td></tr>
     <tr><td><code>ACCESS_NOTIFICATION_POLICY</code> (acceso a No molestar)</td><td>Activar <em>No molestar - solo prioridad</em> durante tus franjas, <strong>solo si activas esa opción</strong>. El modo de sonido anterior se restablece después</td></tr>
   </tbody>
 </table>
 </div>
-
-<p>Cada permiso puede retirarse desde los ajustes de Android. Retirar el rol de Redirección de
-llamadas o el permiso de colgado desactiva la protección correspondiente: es voluntario, la
-aplicación no puede impedirlo.</p>
-
-<h2 id="conservacion">5. Plazo de conservación</h2>
+<p>Cada permiso puede retirarse desde los ajustes de Android. Retirar el rol de Redirección de llamadas desactiva la protección: es voluntario, la aplicación no puede impedirlo. El permiso de colgado es opcional y puede rechazarse o retirarse sin afectar al bloqueo; solo se pierde el fin automático de la llamada.</p>
+<h2>5. Plazo de conservación</h2>
 <ul>
   <li>Franjas, contactos y ajustes: <strong>hasta la desinstalación</strong> de la aplicación.</li>
   <li>Registro de bloqueos: <strong>90 días</strong> como máximo, purgado automáticamente.</li>
   <li>Código de protección: huella conservada hasta su modificación o la desinstalación.</li>
   <li>Si desinstalas la aplicación <strong>con una franja de pausa activa</strong>, Android puede mantener activado el filtro No molestar: desactívalo en <em>Ajustes → Sonido → No molestar</em> (o <em>Notificaciones → No molestar</em>, según tu versión de Android). La aplicación ya no puede hacerlo cuando desaparece.</li>
 </ul>
-
-<h2 id="derechos">6. Tus derechos (RGPD)</h2>
-<p>Tienes derecho de acceso, rectificación, supresión, limitación y oposición. Como no se
-transmite ningún dato al editor, estos derechos se ejercen <strong>directamente en la
-aplicación</strong>:</p>
+<h2>6. Tus derechos (RGPD)</h2>
+<p>Tienes derecho de acceso, rectificación, supresión, limitación y oposición. Como no se transmite ningún dato al editor, estos derechos se ejercen <strong>directamente en la aplicación</strong>:</p>
 <ul>
-  <li><strong>Acceso y rectificación</strong>: las franjas, los contactos y los ajustes son
-  visibles y modificables en la aplicación (con el código).</li>
-  <li><strong>Supresión</strong>: desinstala la aplicación o borra sus datos desde
-  <em>Ajustes → Aplicaciones → Instant Pause → Almacenamiento</em>. Todo desaparece con el
-  almacenamiento privado.</li>
-  <li>La protección anti-desinstalación impide una desinstalación impulsiva: desactiva primero el
-  administrador de dispositivos en <em>Ajustes → Seguridad → Administración del dispositivo</em>,
-  con tu código. Es una barrera contra ti mismo, no una retención de datos.</li>
+  <li><strong>Acceso y rectificación</strong>: las franjas, los contactos y los ajustes son visibles y modificables en la aplicación (con el código).</li>
+  <li><strong>Supresión</strong>: desinstala la aplicación o borra sus datos desde <em>Ajustes → Aplicaciones → Instant Pause → Almacenamiento</em>. Todo desaparece con el almacenamiento privado.</li>
+  <li><strong>Sin bloqueo de desinstalación</strong>: la aplicación no declara ningún administrador de dispositivos. Desinstalarla vuelve a ser una acción normal de Android: si una franja está activa, desactívala antes con tu código para no dejar el filtro No molestar activado. Es una barrera contra ti mismo, no una retención de datos.</li>
 </ul>
-<p>Base legal: ejecución del servicio que solicitas (artículo 6.1.b del RGPD). Ningún tratamiento
-tiene lugar sin tu acción.</p>
-
-<h2 id="seguridad">7. Seguridad</h2>
-<p>El código se conserva como una huella PBKDF2 con sal aleatoria y comparación en tiempo
-constante. Los datos residen en el entorno aislado de Android. La aplicación no contiene ninguna
-clave de API ni ningún secreto de servidor, y por tanto nada que robar a distancia.</p>
-
-<h2 id="menores">8. Menores</h2>
+<p>Base legal: ejecución del servicio que solicitas (artículo 6.1.b del RGPD). Ningún tratamiento tiene lugar sin tu acción.</p>
+<h2>7. Seguridad</h2>
+<p>El código se conserva como una huella PBKDF2 con sal aleatoria y comparación en tiempo constante. Los datos residen en el entorno aislado de Android. La aplicación no contiene ninguna clave de API ni ningún secreto de servidor, y por tanto nada que robar a distancia.</p>
+<h2>8. Menores</h2>
 <p>La aplicación no está destinada a menores de 13 años y no recoge ningún dato sobre ellos.</p>
-
-<h2 id="cambios">9. Cambios</h2>
-<p>Cualquier evolución de esta política se publicará en esta dirección y se fechará en la cabecera
-del documento. Si una versión futura introdujera un tratamiento de datos (por ejemplo, una
-sincronización opcional), lo indicaría explícitamente antes de activarse.</p>
+<h2>9. Cambios</h2>
+<p>Cualquier evolución de esta política se publicará en esta dirección y se fechará en la cabecera del documento. Si una versión futura introdujera un tratamiento de datos (por ejemplo, una sincronización opcional), lo indicaría explícitamente antes de activarse.</p>
 </section>
 
-<!-- ============================ FRANÇAIS ============================ -->
 <section class="lang-section" id="francais" lang="fr">
 <header>
   <p class="eyebrow">Instant Pause</p>
   <h1>Politique de confidentialité</h1>
-  <p class="updated">Dernière mise à jour : 22 novembre 2026 · Application <code>com.instantpause.app</code></p>
+  <p class="updated"> · App <code>com.instantpause.app</code></p>
 </header>
 
+<p>Instant Pause (<code>com.instantpause.app</code>) est une application Android qui vous aide à résister aux appels impulsifs. Cette politique explique, sans détour, quelles données l'application utilise et ce qu'elle n'en fait pas.</p>
 <div class="lead">
-  <p><strong>En une phrase :</strong> Instant Pause ne collecte rien, n'envoie rien et n'a pas accès
-  à Internet. Tout ce que l'application sait reste sur votre téléphone, dans son espace de
-  stockage privé.</p>
+  <p><strong>En une phrase:</strong> <strong>Instant Pause ne collecte rien, n'envoie rien et n'a pas accès à Internet.</strong> Tout ce que l'application sait reste sur votre téléphone, dans son espace de stockage privé.</p>
 </div>
-
-<p>Instant Pause est une application Android qui vous aide à résister aux appels impulsifs.
-Cette politique explique, sans détour, quelles données l'application utilise et ce qu'elle n'en
-fait pas.</p>
-
-<h2 id="responsable">1. Responsable du traitement</h2>
-<p>L'éditeur de l'application est <strong>JANEDOUBY</strong> (projet Instant Pause, anciennement
-CoolDown).</p>
-<p>Contact : <a href="mailto:janedouby@gmail.com">janedouby@gmail.com</a> — ou, pour un
-signalement public,
-<a href="https://github.com/AJANEDOUBY/instant-pause-privacy/issues" rel="noopener">github.com/AJANEDOUBY/instant-pause-privacy/issues</a></p>
-<p>Aucune donnée n'étant transmise à l'éditeur, il n'existe pas de registre de traitement à
-consulter : l'application n'a aucun serveur.</p>
-
-<h2 id="donnees">2. Données traitées, et uniquement sur votre appareil</h2>
+<h2>1. Responsable du traitement</h2>
+<p>L'éditeur de l'application est <strong>JANEDOUBY</strong> (projet Instant Pause, anciennement CoolDown).</p>
+<p>Contact : <strong>janedouby@gmail.com</strong> — ou, pour un signalement public, <a href="https://github.com/AJANEDOUBY/instant-pause-privacy/issues">https://github.com/AJANEDOUBY/instant-pause-privacy/issues</a></p>
+<p>Aucune donnée n'étant transmise à l'éditeur, il n'existe pas de registre de traitement à consulter : l'application n'a aucun serveur.</p>
+<h2>2. Données traitées, et uniquement sur votre appareil</h2>
 <p>L'application enregistre localement les informations nécessaires à son fonctionnement :</p>
-
 <div class="table-wrap">
 <table>
   <thead>
     <tr><th>Donnée</th><th>Finalité</th><th>Stockage</th></tr>
   </thead>
   <tbody>
-    <tr>
-      <td>Code de protection</td>
-      <td>Vérifier que c'est bien vous avant d'affaiblir la protection</td>
-      <td>Empreinte PBKDF2 salée (le code n'est <strong>jamais</strong> stocké en clair)</td>
-    </tr>
-    <tr>
-      <td>Plages horaires</td>
-      <td>Savoir quand intercepter les appels</td>
-      <td>Base Room privée (<code>cooldown.db</code>)</td>
-    </tr>
-    <tr>
-      <td>Contacts autorisés</td>
-      <td>Laisser passer certains appels, coupés à 3 minutes</td>
-      <td>Nom, numéro au format international, numéro affiché, région</td>
-    </tr>
-    <tr>
-      <td>Journal des blocages</td>
-      <td>Vous montrer les appels interceptés</td>
-      <td>Numéro, horodatage, motif — <strong>purgé au-delà de 90 jours</strong></td>
-    </tr>
-    <tr>
-      <td>Réglages</td>
-      <td>État de la protection, mode Zen, préférences</td>
-      <td>DataStore privé (<code>cooldown_prefs</code>)</td>
-    </tr>
+    <tr><td>Code de protection</td><td>Vérifier que c'est bien vous avant d'affaiblir la protection</td><td>Empreinte PBKDF2 salée (le code n'est <strong>jamais</strong> stocké en clair)</td></tr>
+    <tr><td>Plages horaires</td><td>Savoir quand intercepter les appels</td><td>Base Room privée (<code>cooldown.db</code>)</td></tr>
+    <tr><td>Contacts autorisés</td><td>Laisser passer certains appels, coupés à 3 minutes</td><td>Nom, numéro au format international, numéro affiché, région</td></tr>
+    <tr><td>Journal des blocages</td><td>Vous montrer les appels interceptés</td><td>Numéro, horodatage, motif — <strong>purgé au-delà de 90 jours</strong></td></tr>
+    <tr><td>Réglages</td><td>État de la protection, mode Zen, préférences</td><td>DataStore privé (<code>cooldown_prefs</code>)</td></tr>
   </tbody>
 </table>
 </div>
-
-<p>Ces données sont stockées dans le <strong>répertoire privé de l'application</strong>, que les
-autres applications ne peuvent pas lire sur un appareil non rooté.</p>
-
-<h3>Les contacts autorisés</h3>
-<p>Vous choisissez un contact avec le <strong>sélecteur de contacts d'Android</strong>.
-L'application ne demande <strong>pas</strong> la permission <code>READ_CONTACTS</code> : Android
-ne lui transmet que la fiche que vous avez explicitement désignée. Le répertoire complet reste
-hors de portée de l'application.</p>
-
-<h3>L'identifiant d'appel</h3>
-<p>Pour décider si un appel doit être intercepté, l'application reçoit de la part d'Android le
-numéro composé, au moment de l'appel, via le rôle <strong>Redirection d'appels</strong> que vous
-avez accordé. Ce numéro est analysé en mémoire, puis conservé dans le journal local décrit
-ci-dessus. Il n'est transmis à personne.</p>
-
-<h3>Le mode silencieux</h3>
-<p>Si vous activez <strong>Silence pendant la pause</strong>, l'application passe le téléphone en
-<em>Ne pas déranger - prioritaires uniquement</em> pendant la durée de vos plages, et mémorise le
-réglage exact en place avant, pour le rétablir ensuite. Le filtrage des appels prioritaires, des
-appels répétés ou des applications de messagerie dépend uniquement de vos propres réglages Android
-<em>Ne pas déranger</em>. Cette valeur précédente est stockée localement, dans les réglages privés
-de l'application, et n'est jamais transmise. Si vous changez vous-même le mode sonore pendant une
-plage, l'application s'efface et ne réapplique pas le sien. Si vous désinstallez l'application ou
-lui retirez l'accès <em>Ne pas déranger</em> pendant qu'une plage est active, Android maintient le
-mode <em>Ne pas déranger</em> activé jusqu'à ce que vous le désactiviez manuellement dans les
-réglages rapides du téléphone.</p>
-
-<p>L'application ne contourne pas ces règles et ne promet pas qu'une application donnée sera bloquée. La permission ne donne accès qu'au mode Ne pas déranger : l'application ne lit jamais le contenu de vos notifications.</p>
-
-<h2 id="pas-fait">3. Ce que l'application ne fait pas</h2>
+<p>Ces données sont stockées dans le <strong>répertoire privé de l'application</strong>, que les autres applications ne peuvent pas lire sur un appareil non rooté.</p>
+<h2>Les contacts autorisés</h2>
+<p>Vous choisissez un contact avec le <strong>sélecteur de contacts d'Android</strong>. L'application ne demande <strong>pas</strong> la permission <code>READ_CONTACTS</code> : Android ne lui transmet que la fiche que vous avez explicitement désignée. Le répertoire complet reste hors de portée de l'application.</p>
+<h2>L'identifiant d'appel</h2>
+<p>Pour décider si un appel doit être intercepté, l'application reçoit de la part d'Android le numéro composé, au moment de l'appel, via le rôle <strong>Redirection d'appels</strong> que vous avez accordé. Ce numéro est analysé en mémoire, puis conservé dans le journal local décrit ci-dessus. Il n'est transmis à personne.</p>
+<h2>Le mode silencieux</h2>
+<p>Si vous activez <strong>Silence pendant la pause</strong>, l'application passe le téléphone en *Ne pas déranger</p>
 <ul>
-  <li><strong>Aucune connexion réseau.</strong> L'application ne déclare pas la permission
-  <code>INTERNET</code> et n'embarque aucun client HTTP.</li>
+  <li>prioritaires uniquement* pendant la durée de vos plages, et mémorise le réglage exact en place</li>
+</ul>
+<p>avant, pour le rétablir ensuite. Le filtrage des appels prioritaires, des appels répétés ou des applications de messagerie dépend uniquement de vos propres réglages Android <em>Ne pas déranger</em>. Cette valeur précédente est stockée localement, dans les réglages privés de l'application, et n'est jamais transmise. Si vous changez vous-même le mode sonore pendant une plage, l'application s'efface et ne réapplique pas le sien. Si vous désinstallez l'application ou lui retirez l'accès <em>Ne pas déranger</em> pendant qu'une plage est active, Android maintient le mode <em>Ne pas déranger</em> activé jusqu'à ce que vous le désactiviez manuellement dans les réglages rapides du téléphone.</p>
+<p>L'application ne contourne pas ces règles et ne promet pas qu'une application donnée sera bloquée. La permission ne donne accès qu'au mode Ne pas déranger : l'application ne lit jamais le contenu de vos notifications.</p>
+<h2>Fonctionnement en arrière-plan</h2>
+<p>Depuis la version 1.8.0, l'application <strong>ne maintient aucun service permanent ni watchdog</strong> en arrière-plan. Après un redémarrage, ou au début et à la fin d'une plage, l'alarme exacte d'Android et le récepteur de démarrage réveillent l'application juste le temps de rétablir le mode sonore ; rien ne continue de tourner entre ces moments.</p>
+<h2>3. Ce que l'application ne fait pas</h2>
+<ul>
+  <li><strong>Aucune connexion réseau.</strong> L'application ne déclare pas la permission <code>INTERNET</code> et n'embarque aucun client HTTP.</li>
   <li><strong>Aucun compte.</strong> Pas d'inscription, pas d'e-mail, pas d'identifiant.</li>
   <li><strong>Aucun analytics, aucun rapport de crash, aucun SDK publicitaire.</strong></li>
   <li><strong>Aucun partage avec un tiers.</strong> Aucune donnée n'est vendue, louée ni transmise.</li>
   <li><strong>Aucune publicité, aucun profilage.</strong></li>
-  <li><strong>Aucun accès</strong> à vos SMS, votre position, votre micro, votre caméra ou votre
-  répertoire.</li>
+  <li><strong>Aucun accès</strong> à vos SMS, votre position, votre micro, votre caméra ou votre répertoire.</li>
 </ul>
-
-<h2 id="permissions-fr">4. Permissions demandées et raisons</h2>
-
+<h2>4. Permissions demandées et raisons</h2>
 <div class="table-wrap">
 <table>
   <thead>
@@ -587,61 +384,219 @@ réglages rapides du téléphone.</p>
   </thead>
   <tbody>
     <tr><td>Rôle <strong>Redirection d'appels</strong> (Telecom)</td><td>Intercepter l'appel sortant pour afficher l'écran de pause</td></tr>
-    <tr><td><code>ANSWER_PHONE_CALLS</code></td><td>Raccrocher automatiquement à 3 minutes un appel vers un contact autorisé</td></tr>
-    <tr><td>Administrateur d'appareil</td><td>Freiner une désinstallation impulsive. <strong>Aucune politique</strong> n'est imposée à l'appareil, aucun effacement à distance n'est possible</td></tr>
+    <tr><td><code>ANSWER_PHONE_CALLS</code> <em>(facultative)</em></td><td>Raccrocher automatiquement à 3 minutes un appel vers un contact autorisé. Refusée, le blocage et le minuteur fonctionnent toujours ; seule la coupure automatique est désactivée</td></tr>
     <tr><td><code>SYSTEM_ALERT_WINDOW</code> / <code>USE_FULL_SCREEN_INTENT</code></td><td>Afficher l'écran de pause par-dessus l'écran d'appel ou de verrouillage</td></tr>
-    <tr><td><code>POST_NOTIFICATIONS</code> / <code>VIBRATE</code></td><td>Notification permanente de la protection et retours haptiques</td></tr>
+    <tr><td><code>POST_NOTIFICATIONS</code> / <code>VIBRATE</code></td><td>Alerte de blocage et retours haptiques</td></tr>
     <tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>Réactiver la protection après un redémarrage</td></tr>
-    <tr><td><code>SCHEDULE_EXACT_ALARM</code></td><td>Déclencher les plages à l'heure prévue</td></tr>
-    <tr><td><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td><td>Empêcher Android d'endormir le service de protection</td></tr>
-    <tr><td><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code></td><td>Maintenir la protection et le minuteur d'appel actifs</td></tr>
+    <tr><td><code>SCHEDULE_EXACT_ALARM</code></td><td>Réveiller l'application au début et à la fin de vos plages pour rétablir le son, uniquement si vous activez <em>Silence pendant la pause</em></td></tr>
+    <tr><td><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code></td><td>Afficher ponctuellement l'écran de pause et le minuteur d'appel — aucun service permanent en arrière-plan</td></tr>
     <tr><td><code>ACCESS_NOTIFICATION_POLICY</code> (accès « Ne pas déranger »)</td><td>Activer <em>Ne pas déranger - prioritaires uniquement</em> pendant vos plages, <strong>uniquement si vous activez cette option</strong>. Le mode sonore d'avant la plage est rétabli ensuite</td></tr>
   </tbody>
 </table>
 </div>
-
-<p>Chaque permission peut être retirée depuis les réglages Android. Retirer le rôle Redirection
-d'appels ou la permission de raccrochage désactive la protection correspondante : c'est
-volontaire, l'application ne peut pas vous en empêcher.</p>
-
-<h2 id="conservation">5. Durée de conservation</h2>
+<p>Chaque permission peut être retirée depuis les réglages Android. Retirer le rôle Redirection d'appels désactive la protection elle-même : c'est volontaire, l'application ne peut pas vous en empêcher. La permission de raccrochage est facultative : la refuser ou la retirer ne change rien au blocage, seule la coupure automatique de l'appel est perdue.</p>
+<h2>5. Durée de conservation</h2>
 <ul>
   <li>Plages, contacts et réglages : <strong>jusqu'à la désinstallation</strong> de l'application.</li>
   <li>Journal des blocages : <strong>90 jours</strong> au maximum, purgé automatiquement.</li>
   <li>Code de protection : empreinte conservée jusqu'à sa modification ou la désinstallation.</li>
   <li>Si vous désinstallez l'application <strong>alors qu'une plage de pause est active</strong>, Android peut laisser le filtre Ne pas déranger activé : désactivez-le dans <em>Paramètres → Son → Ne pas déranger</em> (ou <em>Notifications → Ne pas déranger</em>, selon votre version d'Android). L'application ne peut plus le faire une fois désinstallée.</li>
 </ul>
-
-<h2 id="droits">6. Vos droits (RGPD)</h2>
-<p>Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation et
-d'opposition. Comme aucune donnée n'est transmise à l'éditeur, ces droits s'exercent
-<strong>directement dans l'application</strong> :</p>
+<h2>6. Vos droits (RGPD)</h2>
+<p>Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition. Comme aucune donnée n'est transmise à l'éditeur, ces droits s'exercent <strong>directement dans l'application</strong> :</p>
 <ul>
-  <li><strong>Accès et rectification</strong> : plages, contacts et réglages sont visibles et
-  modifiables dans l'application (avec le code).</li>
-  <li><strong>Effacement</strong> : désinstallez l'application, ou effacez ses données depuis
-  <em>Paramètres → Applications → Instant Pause → Stockage</em>. Tout disparaît avec le stockage
-  privé.</li>
-  <li>L'anti-désinstallation empêche une désinstallation impulsive : désactivez d'abord
-  l'administrateur d'appareil dans <em>Paramètres → Sécurité → Administration de l'appareil</em>,
-  avec votre code. C'est un garde-fou contre vous-même, pas une rétention de données.</li>
+  <li><strong>Accès et rectification</strong> : plages, contacts et réglages sont visibles et modifiables dans l'application (avec le code).</li>
+  <li><strong>Effacement</strong> : désinstallez l'application, ou effacez ses données depuis <em>Paramètres → Applications → Instant Pause → Stockage</em>. Tout disparaît avec le stockage privé.</li>
 </ul>
-<p>Base légale : exécution du service que vous demandez (article 6.1.b du RGPD). Aucun traitement
-n'a lieu sans votre action.</p>
+<p>Base légale : exécution du service que vous demandez (article 6.1.b du RGPD). Aucun traitement n'a lieu sans votre action.</p>
+<h2>7. Sécurité</h2>
+<p>Le code est conservé sous forme d'empreinte PBKDF2 avec sel aléatoire et comparaison à temps constant. Les données résident dans le bac à sable Android. L'application ne contient aucune clé d'API, aucun secret serveur, et donc rien à dérober à distance.</p>
+<h2>8. Enfants</h2>
+<p>L'application n'est pas destinée aux enfants de moins de 13 ans et ne collecte aucune donnée les concernant.</p>
+<h2>9. Modifications</h2>
+<p>Toute évolution de cette politique sera publiée à cette adresse et datée en tête de document. Si une version future introduisait un traitement de données (par exemple la synchronisation optionnelle), elle le signalerait explicitement avant activation.</p>
+</section>
 
-<h2 id="securite">7. Sécurité</h2>
-<p>Le code est conservé sous forme d'empreinte PBKDF2 avec sel aléatoire et comparaison à temps
-constant. Les données résident dans le bac à sable Android. L'application ne contient aucune clé
-d'API, aucun secret serveur, et donc rien à dérober à distance.</p>
+<section class="lang-section" id="zh" lang="zh-Hans">
+<header>
+  <p class="eyebrow">Instant Pause</p>
+  <h1>隐私政策</h1>
+  <p class="updated"> · App <code>com.instantpause.app</code></p>
+</header>
 
-<h2 id="enfants">8. Enfants</h2>
-<p>L'application n'est pas destinée aux enfants de moins de 13 ans et ne collecte aucune donnée
-les concernant.</p>
+<p>Instant Pause（<code>com.instantpause.app</code>）是一款帮助你抵抗冲动通话的 Android 应用。本政策以平实的语言说明应用使用了哪些数据，以及不会用这些数据做什么。</p>
+<div class="lead">
+  <p><strong>一句话概括：</strong> <strong>Instant Pause 不收集任何数据，不发送任何内容，也没有网络访问权限。</strong> 应用所知道的一切都保存在你手机的私有存储中。</p>
+</div>
+<h2>1. 数据控制者</h2>
+<p>本应用的发布者是 <strong>JANEDOUBY</strong>（Instant Pause 项目，原名 CoolDown）。</p>
+<p>联系方式：<strong>janedouby@gmail.com</strong> — 或通过公开渠道报告问题：<a href="https://github.com/AJANEDOUBY/instant-pause-privacy/issues">https://github.com/AJANEDOUBY/instant-pause-privacy/issues</a></p>
+<p>由于没有任何数据被传输给发布者，因此不存在可供查阅的处理活动记录：本应用没有服务器。</p>
+<h2>2. 处理的数据（仅在你的设备上）</h2>
+<p>应用在本地存储其运行所需的信息：</p>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>数据</th><th>用途</th><th>存储方式</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>代码</td><td>在削弱保护前确认确实是你本人</td><td>加盐 PBKDF2 哈希（代码<strong>从不</strong>以明文存储）</td></tr>
+    <tr><td>时段</td><td>判断何时拦截通话</td><td>私有 Room 数据库（<code>cooldown.db</code>）</td></tr>
+    <tr><td>允许的联系人</td><td>允许特定通话接通，并在 3 分钟后挂断</td><td>姓名、国际号码、显示号码、地区</td></tr>
+    <tr><td>拦截日志</td><td>向你展示被拦截的通话</td><td>号码、时间戳、原因 — <strong>90 天后自动清除</strong></td></tr>
+    <tr><td>设置</td><td>保护状态、Zen 模式、偏好设置</td><td>私有 DataStore（<code>cooldown_prefs</code>）</td></tr>
+  </tbody>
+</table>
+</div>
+<p>这些数据保存在应用的<strong>私有目录</strong>中；在未取得 root 权限的设备上，其他应用无法读取。</p>
+<h2>允许的联系人</h2>
+<p>你通过 <strong>Android 联系人选择器</strong>挑选联系人。应用<strong>不会</strong>申请 <code>READ_CONTACTS</code> 权限：Android 只会把它明确选中的那一条记录交给应用。完整通讯录始终不在应用的访问范围内。</p>
+<h2>通话标识</h2>
+<p>为了判断某次通话是否应被拦截，应用会在通话发生时，通过你授予的<strong>通话重定向</strong>角色，从 Android 获取被拨打的号码。该号码在内存中分析，随后保存在上述本地日志中。它不会被传输给任何人。</p>
+<h2>静音模式</h2>
+<p>如果你开启<strong>暂停期间静音</strong>，应用会在你的时段内将手机切换为<em>勿扰 — 仅优先事项</em>，并记住切换前的确切设置，以便之后恢复。优先联系人、重复来电或消息应用是否会通知你，完全取决于你自己的 Android 勿扰设置。此前的设置值保存在本地，即应用的私有设置中，绝不会被传输。如果你在时段期间自行更改了声音模式，应用会退让，不会重新应用自己的设置。如果你在时段生效期间卸载应用或撤销勿扰访问权限，Android 会保持<em>勿扰</em>处于开启状态，直到你在手机的快捷设置中手动关闭。</p>
+<p>应用不会覆盖这些规则，也不承诺某个特定应用一定会被拦截。该权限仅授予对勿扰模式的访问权 — 应用从不读取你的通知内容。</p>
+<h2>后台运行</h2>
+<p>自 1.8.0 版本起，应用<strong>不运行任何常驻后台服务，也没有 watchdog</strong>。重启之后，或在时段开始和结束时，Android 的精确闹钟和开机接收器只会短暂唤醒应用以恢复声音模式；在这些时刻之间没有任何东西在运行。</p>
+<h2>3. 应用不会做的事</h2>
+<ul>
+  <li><strong>没有网络连接。</strong> 应用不声明 <code>INTERNET</code> 权限，也不内置任何 HTTP 客户端。</li>
+  <li><strong>没有账号。</strong> 无需注册，不收集邮箱地址，不使用标识符。</li>
+  <li><strong>没有分析、没有崩溃报告、没有广告 SDK。</strong></li>
+  <li><strong>不与第三方共享。</strong> 任何数据都不会被出售、出租或传输。</li>
+  <li><strong>没有广告，没有用户画像。</strong></li>
+  <li><strong>不访问</strong>你的短信、位置、麦克风、相机或通讯录。</li>
+</ul>
+<h2>4. 申请的权限及原因</h2>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>权限</th><th>原因</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>通话重定向</strong>角色（Telecom）</td><td>拦截外拨通话以显示暂停界面</td></tr>
+    <tr><td><code>ANSWER_PHONE_CALLS</code> <em>（可选）</em></td><td>对允许的联系人，在 3 分钟时自动挂断。若拒绝，拦截和计时器仍然有效；只是自动挂断被关闭</td></tr>
+    <tr><td><code>SYSTEM_ALERT_WINDOW</code> / <code>USE_FULL_SCREEN_INTENT</code></td><td>在通话界面或锁屏之上显示暂停界面</td></tr>
+    <tr><td><code>POST_NOTIFICATIONS</code> / <code>VIBRATE</code></td><td>拦截提醒与触觉反馈</td></tr>
+    <tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>重启后重新启用保护</td></tr>
+    <tr><td><code>SCHEDULE_EXACT_ALARM</code></td><td>在你的时段开始和结束时唤醒应用以恢复声音，仅在你启用<em>暂停期间静音</em>时使用</td></tr>
+    <tr><td><code>FOREGROUND_SERVICE</code>、<code>FOREGROUND_SERVICE_SPECIAL_USE</code></td><td>短暂显示暂停界面和通话计时器 — 没有常驻后台服务</td></tr>
+    <tr><td><code>ACCESS_NOTIFICATION_POLICY</code>（勿扰访问）</td><td>在你的时段期间切换到<em>勿扰 — 仅优先事项</em>，<strong>仅在你开启该选项时</strong>。时段之前设置的声音模式会在之后恢复</td></tr>
+  </tbody>
+</table>
+</div>
+<p>每项权限都可以在 Android 设置中撤销。移除通话重定向角色会使保护本身失效：这是有意为之，应用无法阻止。可选的挂断权限可以被拒绝或移除，而不影响拦截；只是失去自动结束通话的功能。</p>
+<h2>5. 保留期限</h2>
+<ul>
+  <li>时段、联系人和设置：<strong>直到应用被卸载</strong>。</li>
+  <li>拦截日志：最长 <strong>90 天</strong>，自动清除。</li>
+  <li>代码：哈希将保留至被更改或应用被卸载。</li>
+  <li>如果你在<strong>时段生效期间</strong>卸载应用，Android 可能会保持勿扰过滤器开启：请在<em>设置 → 声音 → 勿扰</em>（或<em>通知 → 勿扰</em>，取决于你的 Android 版本）中将其关闭。应用一旦被卸载，就无法再执行此操作。</li>
+</ul>
+<h2>6. 你的权利（GDPR）</h2>
+<p>你享有访问、更正、删除、限制处理和反对的权利。由于没有任何数据被传输给发布者，这些权利<strong>直接在应用内</strong>行使：</p>
+<ul>
+  <li><strong>访问与更正</strong>：时段、联系人和设置可在应用中查看和编辑（需输入代码）。</li>
+  <li><strong>删除</strong>：卸载应用，或在<em>设置 → 应用 → Instant Pause → 存储</em>中清除其数据。一切都会随私有存储一起消失。</li>
+</ul>
+<p>法律依据：履行你请求的服务（GDPR 第 6(1)(b) 条）。没有你的操作，就不会进行任何处理。</p>
+<h2>7. 安全</h2>
+<p>代码以带随机盐的 PBKDF2 哈希保存，并使用恒定时间比较。数据位于 Android 沙盒中。应用不包含任何 API 密钥、任何服务器密钥，因此没有可被远程窃取的内容。</p>
+<h2>8. 儿童</h2>
+<p>本应用不面向 13 岁以下儿童，也不收集他们的任何数据。</p>
+<h2>9. 变更</h2>
+<p>本政策的任何变更都将在此地址发布，并在文档顶部注明日期。如果未来版本引入了数据处理（例如可选的同步功能），将会在启用前明确说明。</p>
+</section>
 
-<h2 id="modifications">9. Modifications</h2>
-<p>Toute évolution de cette politique sera publiée à cette adresse et datée en tête de document.
-Si une version future introduisait un traitement de données (par exemple la synchronisation
-optionnelle), elle le signalerait explicitement avant activation.</p>
+<section class="lang-section" id="hi" lang="hi">
+<header>
+  <p class="eyebrow">Instant Pause</p>
+  <h1>गोपनीयता नीति</h1>
+  <p class="updated"> · App <code>com.instantpause.app</code></p>
+</header>
+
+<p>Instant Pause (<code>com.instantpause.app</code>) एक Android ऐप है जो आपको आवेगपूर्ण कॉलों का विरोध करने में मदद करता है। यह नीति सरल भाषा में बताती है कि ऐप कौन-सा डेटा उपयोग करता है और उसके साथ क्या नहीं करता।</p>
+<div class="lead">
+  <p><strong>एक वाक्य में:</strong> <strong>Instant Pause कुछ भी एकत्र नहीं करता, कुछ भी नहीं भेजता और इसकी इंटरनेट पहुँच नहीं है।</strong> ऐप जो भी जानता है, वह आपके फ़ोन की निजी स्टोरेज में ही रहता है।</p>
+</div>
+<h2>1. डेटा नियंत्रक</h2>
+<p>ऐप का प्रकाशक <strong>JANEDOUBY</strong> है (Instant Pause परियोजना, पूर्व नाम CoolDown)।</p>
+<p>संपर्क: <strong>janedouby@gmail.com</strong> — या सार्वजनिक रूप से रिपोर्ट करने के लिए: <a href="https://github.com/AJANEDOUBY/instant-pause-privacy/issues">https://github.com/AJANEDOUBY/instant-pause-privacy/issues</a></p>
+<p>चूँकि कोई भी डेटा प्रकाशक को नहीं भेजा जाता, इसलिए देखने के लिए कोई प्रोसेसिंग रजिस्टर नहीं है: इस ऐप का कोई सर्वर नहीं है।</p>
+<h2>2. संसाधित डेटा, और केवल आपके डिवाइस पर</h2>
+<p>ऐप काम करने के लिए आवश्यक जानकारी स्थानीय रूप से संग्रहीत करता है:</p>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>डेटा</th><th>उद्देश्य</th><th>संग्रहण</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>सुरक्षा कोड</td><td>सुरक्षा कम करने से पहले पुष्टि करना कि यह वास्तव में आप हैं</td><td>नमक मिला हुआ PBKDF2 हैश (कोड <strong>कभी</strong> सादे पाठ में संग्रहीत नहीं होता)</td></tr>
+    <tr><td>समय-अवधि</td><td>यह जानना कि कॉल कब रोकनी है</td><td>निजी Room डेटाबेस (<code>cooldown.db</code>)</td></tr>
+    <tr><td>अनुमत संपर्क</td><td>कुछ कॉलों को जाने देना, 3 मिनट पर काट देना</td><td>नाम, अंतरराष्ट्रीय नंबर, प्रदर्शित नंबर, क्षेत्र</td></tr>
+    <tr><td>ब्लॉक लॉग</td><td>आपको रोकी गई कॉल दिखाना</td><td>नंबर, समय-चिह्न, कारण — <strong>90 दिनों बाद स्वतः हटा दिया जाता है</strong></td></tr>
+    <tr><td>सेटिंग्स</td><td>सुरक्षा स्थिति, Zen मोड, प्राथमिकताएँ</td><td>निजी DataStore (<code>cooldown_prefs</code>)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>यह डेटा ऐप की <strong>निजी निर्देशिका</strong> में संग्रहीत होता है, जिसे गैर-रूटेड डिवाइस पर अन्य ऐप नहीं पढ़ सकते।</p>
+<h2>अनुमत संपर्क</h2>
+<p>आप <strong>Android संपर्क चयनकर्ता</strong> से संपर्क चुनते हैं। ऐप <code>READ_CONTACTS</code> अनुमति <strong>नहीं</strong> माँगता: Android केवल वही प्रविष्टि देता है जिसे आपने स्पष्ट रूप से चुना है। पूरी पता पुस्तिका ऐप की पहुँच से बाहर रहती है।</p>
+<h2>कॉल पहचानकर्ता</h2>
+<p>यह तय करने के लिए कि किसी कॉल को रोका जाना चाहिए या नहीं, ऐप को कॉल के समय, आपके द्वारा दिए गए <strong>कॉल रीडायरेक्शन</strong> रोल के माध्यम से Android से डायल किया गया नंबर मिलता है। वह नंबर मेमोरी में विश्लेषित होता है, फिर ऊपर वर्णित स्थानीय लॉग में रखा जाता है। यह किसी को भी नहीं भेजा जाता।</p>
+<h2>साइलेंट मोड</h2>
+<p>यदि आप <strong>पॉज़ के दौरान मौन</strong> सक्षम करते हैं, तो ऐप आपकी अवधि के दौरान फ़ोन को <em>परेशान न करें - केवल प्राथमिक</em> में बदल देता है, और पहले से लागू सटीक सेटिंग याद रखता है ताकि बाद में उसे बहाल कर सके। प्राथमिक कॉल, बार-बार कॉल करने वाले या मैसेजिंग ऐप आपको सूचित करेंगे या नहीं, यह पूरी तरह आपकी अपनी Android परेशान न करें सेटिंग्स पर निर्भर करता है। वह पिछला मान स्थानीय रूप से, ऐप की निजी सेटिंग्स में संग्रहीत होता है और कभी नहीं भेजा जाता। यदि आप अवधि के दौरान स्वयं साउंड मोड बदलते हैं, तो ऐप पीछे हट जाता है और अपना सेट फिर से लागू नहीं करता। यदि आप अवधि सक्रिय रहते हुए ऐप अनइंस्टॉल करते हैं या परेशान न करें पहुँच रद्द करते हैं, तो Android <em>परेशान न करें</em> को तब तक सक्षम रखता है जब तक आप अपने फ़ोन की त्वरित सेटिंग्स में इसे मैन्युअल रूप से बंद नहीं करते।</p>
+<p>ऐप उन नियमों को ओवरराइड नहीं करता और यह वादा नहीं करता कि कोई विशेष ऐप अवरुद्ध होगा। यह अनुमति केवल परेशान न करें मोड तक पहुँच देती है — ऐप कभी भी आपकी सूचनाओं की सामग्री नहीं पढ़ता।</p>
+<h2>पृष्ठभूमि में संचालन</h2>
+<p>संस्करण 1.8.0 से, ऐप <strong>कोई स्थायी पृष्ठभूमि सेवा और कोई वॉचडॉग नहीं चलाता</strong>। रीबूट के बाद, या अवधि के आरंभ और अंत में, Android का सटीक अलार्म और बूट रिसीवर ऐप को केवल इतनी देर जगाते हैं कि साउंड मोड बहाल हो सके; उन क्षणों के बीच कुछ भी नहीं चलता।</p>
+<h2>3. ऐप क्या नहीं करता</h2>
+<ul>
+  <li><strong>कोई नेटवर्क कनेक्शन नहीं।</strong> ऐप <code>INTERNET</code> अनुमति घोषित नहीं करता और कोई HTTP क्लाइंट शामिल नहीं करता।</li>
+  <li><strong>कोई खाता नहीं।</strong> कोई साइन-अप नहीं, कोई ईमेल पता नहीं, कोई पहचानकर्ता नहीं।</li>
+  <li><strong>कोई एनालिटिक्स नहीं, कोई क्रैश रिपोर्टिंग नहीं, कोई विज्ञापन SDK नहीं।</strong></li>
+  <li><strong>तृतीय पक्षों के साथ कोई साझाकरण नहीं।</strong> कोई डेटा बेचा, किराए पर दिया या भेजा नहीं जाता।</li>
+  <li><strong>कोई विज्ञापन नहीं, कोई प्रोफाइलिंग नहीं।</strong></li>
+  <li>आपके SMS, स्थान, माइक्रोफ़ोन, कैमरा या पता पुस्तिका तक <strong>कोई पहुँच नहीं</strong>।</li>
+</ul>
+<h2>4. माँगी गई अनुमतियाँ और क्यों</h2>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>अनुमति</th><th>क्यों</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>कॉल रीडायरेक्शन</strong> रोल (Telecom)</td><td>पॉज़ स्क्रीन दिखाने के लिए आउटगोइंग कॉल को रोकना</td></tr>
+    <tr><td><code>ANSWER_PHONE_CALLS</code> <em>(वैकल्पिक)</em></td><td>अनुमत संपर्क को 3 मिनट पर स्वतः काट देना। यदि अस्वीकार किया जाए, तो ब्लॉकिंग और टाइमर अभी भी काम करते हैं; केवल स्वतः कटाई बंद रहती है</td></tr>
+    <tr><td><code>SYSTEM_ALERT_WINDOW</code> / <code>USE_FULL_SCREEN_INTENT</code></td><td>कॉल स्क्रीन या लॉक स्क्रीन के ऊपर पॉज़ स्क्रीन दिखाना</td></tr>
+    <tr><td><code>POST_NOTIFICATIONS</code> / <code>VIBRATE</code></td><td>ब्लॉक अलर्ट और हैप्टिक फ़ीडबैक</td></tr>
+    <tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>रीबूट के बाद सुरक्षा फिर से सक्षम करना</td></tr>
+    <tr><td><code>SCHEDULE_EXACT_ALARM</code></td><td>साउंड बहाल करने के लिए आपकी अवधि के आरंभ और अंत में ऐप को जगाना, केवल यदि आपने <em>पॉज़ के दौरान मौन</em> सक्षम किया है</td></tr>
+    <tr><td><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code></td><td>संक्षेप में पॉज़ स्क्रीन और कॉल टाइमर दिखाना — कोई स्थायी पृष्ठभूमि सेवा नहीं</td></tr>
+    <tr><td><code>ACCESS_NOTIFICATION_POLICY</code> (परेशान न करें पहुँच)</td><td>आपकी अवधि के दौरान <em>परेशान न करें - केवल प्राथमिक</em> पर स्विच करना, <strong>केवल यदि आप वह विकल्प चालू करते हैं</strong>। अवधि से पहले सेट किया गया साउंड मोड बाद में बहाल किया जाता है</td></tr>
+  </tbody>
+</table>
+</div>
+<p>प्रत्येक अनुमति Android सेटिंग्स में रद्द की जा सकती है। कॉल रीडायरेक्शन रोल हटाने से सुरक्षा ही अक्षम हो जाती है: यह जानबूझकर है, ऐप इसे रोक नहीं सकता। वैकल्पिक कटाई अनुमति को ब्लॉकिंग को प्रभावित किए बिना अस्वीकार या हटाया जा सकता है; केवल कॉल का स्वतः अंत खो जाता है।</p>
+<h2>5. प्रतिधारण</h2>
+<ul>
+  <li>अवधि, संपर्क और सेटिंग्स: <strong>जब तक ऐप अनइंस्टॉल न हो</strong>।</li>
+  <li>ब्लॉक लॉग: अधिकतम <strong>90 दिन</strong>, स्वतः हटा दिया जाता है।</li>
+  <li>सुरक्षा कोड: हैश तब तक रखा जाता है जब तक इसे बदला न जाए या ऐप अनइंस्टॉल न हो।</li>
+  <li>यदि आप <strong>अवधि सक्रिय रहते हुए</strong> ऐप अनइंस्टॉल करते हैं, तो Android परेशान न करें फ़िल्टर चालू रख सकता है: इसे <em>सेटिंग्स → साउंड → परेशान न करें</em> (या <em>सूचनाएँ → परेशान न करें</em>, आपके Android संस्करण के अनुसार) में बंद करें। ऐप के जाने के बाद वह इसे नहीं कर सकता।</li>
+</ul>
+<h2>6. आपके अधिकार (GDPR)</h2>
+<p>आपको पहुँच, सुधार, मिटाने, प्रतिबंधित करने और आपत्ति करने का अधिकार है। चूँकि कोई डेटा प्रकाशक को नहीं भेजा जाता, इन अधिकारों का प्रयोग <strong>सीधे ऐप में</strong> किया जाता है:</p>
+<ul>
+  <li><strong>पहुँच और सुधार</strong>: अवधि, संपर्क और सेटिंग्स ऐप में दिखाई और संपादित की जा सकती हैं (कोड के साथ)।</li>
+  <li><strong>मिटाना</strong>: ऐप अनइंस्टॉल करें, या <em>सेटिंग्स → ऐप → Instant Pause → स्टोरेज</em> से उसका डेटा साफ़ करें। निजी स्टोरेज के साथ सब कुछ गायब हो जाता है।</li>
+</ul>
+<p>कानूनी आधार: आपके द्वारा अनुरोधित सेवा का निष्पादन (GDPR अनुच्छेद 6(1)(b))। आपकी कार्रवाई के बिना कोई प्रसंस्करण नहीं होता।</p>
+<h2>7. सुरक्षा</h2>
+<p>कोड यादृच्छिक नमक के साथ PBKDF2 हैश के रूप में रखा जाता है और स्थिर-समय तुलना का उपयोग किया जाता है। डेटा Android सैंडबॉक्स में रहता है। ऐप में कोई API कुंजी, कोई सर्वर रहस्य नहीं है, इसलिए दूर से चुराने के लिए कुछ भी नहीं है।</p>
+<h2>8. बच्चे</h2>
+<p>यह ऐप 13 वर्ष से कम उम्र के बच्चों के लिए नहीं है और उनके बारे में कोई डेटा एकत्र नहीं करता।</p>
+<h2>9. परिवर्तन</h2>
+<p>इस नीति में कोई भी परिवर्तन इसी पते पर प्रकाशित किया जाएगा और दस्तावेज़ के शीर्ष पर तिथि अंकित होगी। यदि भविष्य का कोई संस्करण डेटा प्रसंस्करण पेश करता है (उदाहरण के लिए वैकल्पिक सिंक्रोनाइज़ेशन), तो सक्रिय करने से पहले उसे स्पष्ट रूप से बताया जाएगा।</p>
 </section>
 
 <footer>
